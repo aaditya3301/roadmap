@@ -54,18 +54,10 @@ export default function AuthButton() {
     
     setAuthLoading(true)
     try {
-      const redirectUrl = process.env.NODE_ENV === 'production' 
-        ? 'https://aiml-roadmap-coe.vercel.app/auth/callback'
-        : 'http://localhost:3000/auth/callback'
-        
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: redirectUrl,
-          queryParams: {
-            access_type: 'offline',
-            prompt: 'consent',
-          }
+          redirectTo: `${window.location.origin}/auth/callback`
         }
       })
       if (error) throw error
@@ -80,21 +72,12 @@ export default function AuthButton() {
     
     setAuthLoading(true)
     try {
-      // Clear local storage and session storage
-      localStorage.clear()
-      sessionStorage.clear()
-      
-      const { error } = await supabase.auth.signOut({
-        scope: 'global'
-      })
+      const { error } = await supabase.auth.signOut()
       if (error) throw error
-      
-      // Force reload to clear any cached state
-      window.location.reload()
     } catch (error) {
       console.error('Error signing out:', error)
-      // Force reload even if there's an error
-      window.location.reload()
+    } finally {
+      setAuthLoading(false)
     }
   }, [authLoading])
 
