@@ -42,8 +42,13 @@ export default function RoadmapSection() {
 
     const initializeData = async () => {
       try {
+        // Add a small delay to ensure proper initialization
+        await new Promise(resolve => setTimeout(resolve, 100))
+        
         const { data: { session }, error } = await supabase.auth.getSession()
-        if (error) throw error
+        if (error) {
+          console.error('Session error:', error)
+        }
         
         if (mounted) {
           setUser(session?.user ?? null)
@@ -65,7 +70,8 @@ export default function RoadmapSection() {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (event, session) => {
+      console.log('Auth state changed:', event, session?.user?.email)
       if (mounted) {
         setUser(session?.user ?? null)
         if (session?.user) {
@@ -73,6 +79,7 @@ export default function RoadmapSection() {
         } else {
           setProgress({})
         }
+        setLoading(false)
       }
     })
 
@@ -134,10 +141,18 @@ export default function RoadmapSection() {
 
   const handleSignIn = useCallback(async () => {
     try {
+      const redirectUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://aiml-roadmap-coe.vercel.app/auth/callback'
+        : 'http://localhost:3000/auth/callback'
+        
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`
+          redirectTo: redirectUrl,
+          queryParams: {
+            access_type: 'offline',
+            prompt: 'consent',
+          }
         }
       })
       if (error) throw error
