@@ -277,43 +277,60 @@ export default function RoadmapSection() {
           const categoryCompleted = categoryTopics.filter(topic => progress[topic.id]).length
           const isCollapsed = collapsedSections[category]
           
-          // Handle Section 3 (Git) with no subtopics - just show the section with video link
+          // Handle Section 3 (Git) with no subtopics - collapsible with video link
           if (category === 'Section 3: Version Control (Git)') {
             return (
               <div key={category} className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200/50 dark:border-gray-700/50 overflow-hidden hover:shadow-xl transition-all duration-300">
                 <div className="px-4 sm:px-6 py-4 sm:py-5 bg-gradient-to-r from-gray-50 to-blue-50/50 dark:from-gray-700/50 dark:to-blue-900/20 border-b border-gray-200/50 dark:border-gray-600/50">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base sm:text-lg font-bold bg-gradient-to-r from-gray-900 to-blue-900 dark:from-white dark:to-blue-100 bg-clip-text text-transparent">
-                      {category}
-                    </h3>
-                    {categoryLinks[category] && (
-                      <a
-                        href={categoryLinks[category]}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white text-xs sm:text-sm font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
-                      >
-                        <Youtube className="w-4 h-4" />
-                        <span className="hidden sm:inline">Watch Video</span>
-                        <span className="sm:hidden">Video</span>
-                      </a>
-                    )}
-                  </div>
+                  <button
+                    onClick={() => toggleSection(category)}
+                    className="w-full group"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 sm:gap-3">
+                        <div className={`p-1 rounded-lg transition-all duration-200 ${isCollapsed ? 'bg-blue-100 dark:bg-blue-900/30' : 'bg-blue-500 shadow-lg'}`}>
+                          {isCollapsed ? (
+                            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-white flex-shrink-0" />
+                          )}
+                        </div>
+                        <h3 className="text-base sm:text-lg font-bold bg-gradient-to-r from-gray-900 to-blue-900 dark:from-white dark:to-blue-100 bg-clip-text text-transparent text-left">
+                          {category}
+                        </h3>
+                      </div>
+                      {categoryLinks[category] && (
+                        <a
+                          href={categoryLinks[category]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white text-xs sm:text-sm font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <Youtube className="w-4 h-4" />
+                          <span className="hidden sm:inline">Watch Video</span>
+                          <span className="sm:hidden">Video</span>
+                        </a>
+                      )}
+                    </div>
+                  </button>
                 </div>
                 
-                <div className="p-6 sm:p-8 text-center bg-gradient-to-br from-green-50/50 to-blue-50/50 dark:from-green-900/10 dark:to-blue-900/10">
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-green-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                    <svg className="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
-                    </svg>
+                {!isCollapsed && (
+                  <div className="p-6 sm:p-8 text-center bg-gradient-to-br from-green-50/50 to-blue-50/50 dark:from-green-900/10 dark:to-blue-900/10">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-green-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                      <svg className="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                      </svg>
+                    </div>
+                    <h4 className="text-base sm:text-lg font-bold bg-gradient-to-r from-gray-900 to-blue-900 dark:from-white dark:to-blue-100 bg-clip-text text-transparent mb-2">
+                      Complete Git Tutorial
+                    </h4>
+                    <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
+                      Watch the comprehensive Git tutorial to master version control, branching, and collaboration.
+                    </p>
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold bg-gradient-to-r from-gray-900 to-blue-900 dark:from-white dark:to-blue-100 bg-clip-text text-transparent mb-2">
-                    Complete Git Tutorial
-                  </h4>
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
-                    Watch the comprehensive Git tutorial to master version control, branching, and collaboration.
-                  </p>
-                </div>
+                )}
               </div>
             )
           }
@@ -354,7 +371,7 @@ export default function RoadmapSection() {
                     href={categoryLinks[category]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white text-sm font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white text-sm font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Youtube className="w-4 h-4" />
@@ -393,7 +410,7 @@ export default function RoadmapSection() {
                               {topic.title}
                             </h4>
                             {topic.videos && (
-                              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-red-100 to-pink-100 dark:from-red-900/30 dark:to-pink-900/30 text-red-700 dark:text-red-300 text-xs font-medium rounded-md whitespace-nowrap border border-red-200/50 dark:border-red-700/50 shadow-sm">
+                              <div className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium rounded-md whitespace-nowrap border border-blue-200/50 dark:border-blue-700/50 shadow-sm">
                                 <PlayCircle className="w-3 h-3 flex-shrink-0" />
                                 <span>Videos {topic.videos}</span>
                               </div>
@@ -403,7 +420,7 @@ export default function RoadmapSection() {
                                 href={topic.playlistLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white text-xs font-medium rounded-md whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
+                                className="flex items-center gap-1.5 px-2.5 py-1 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white text-xs font-medium rounded-md whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Youtube className="w-3 h-3 flex-shrink-0" />

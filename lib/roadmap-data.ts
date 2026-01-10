@@ -15,60 +15,60 @@ export const categoryLinks: { [key: string]: string } = {
 export const roadmapData: Topic[] = [
   // Section 1: Python Fundamentals
   {
-    id: 'python-variables-datatypes',
-    title: 'Variables and Data Types',
-    description: 'Understanding Python variables, integers, floats, strings, booleans, and type conversion',
+    id: 'python-basics-foundations',
+    title: 'Python Basics & Foundations',
+    description: 'Print function, comments, data types, variables, keywords, user input, type conversion, and literals',
     category: 'Section 1: Python Fundamentals',
     videos: '1-8'
   },
   {
-    id: 'python-loops-conditionals',
-    title: 'Loops and Conditional Statements',
-    description: 'For loops, while loops, if/elif/else statements, and control flow',
+    id: 'python-operators-control',
+    title: 'Operators & Control Flow',
+    description: 'Operators, if-else statements, and indentation in Python',
     category: 'Section 1: Python Fundamentals',
-    videos: '9-16'
+    videos: '9-11'
   },
   {
-    id: 'python-functions-scope',
-    title: 'Functions and Scope',
-    description: 'Defining functions, parameters, return values, local vs global scope',
+    id: 'python-loops-flow',
+    title: 'Loops & Flow Control',
+    description: 'While loop, for loop, guessing game, nested loops, break, continue, pass',
     category: 'Section 1: Python Fundamentals',
-    videos: '17-18'
+    videos: '12-16'
+  },
+  {
+    id: 'python-functions-modules',
+    title: 'Functions & Modules',
+    description: 'Built-in functions, modules, functions end-to-end, recursion, lambda, map, filter, reduce',
+    category: 'Section 1: Python Fundamentals',
+    videos: '17-18, 29-31'
+  },
+  {
+    id: 'python-strings',
+    title: 'Strings (In-depth)',
+    description: 'Strings basics, indexing, slicing, editing, deleting, operations, and string functions',
+    category: 'Section 1: Python Fundamentals',
+    videos: '19-23'
   },
   {
     id: 'python-data-structures',
     title: 'Data Structures',
-    description: 'Arrays, lists, tuples, sets, stacks, queues, and dictionaries',
+    description: 'Lists, tuples, sets, and dictionaries - store and manage data efficiently',
     category: 'Section 1: Python Fundamentals',
     videos: '24-27'
   },
   {
-    id: 'python-generators',
-    title: 'Generator Expressions',
-    description: 'Creating and using generator expressions for memory-efficient iteration',
+    id: 'python-internals-advanced',
+    title: 'Python Internals & Advanced Concepts',
+    description: 'Mutability, garbage collection, iterators, and generators',
     category: 'Section 1: Python Fundamentals',
-    videos: '35-36'
+    videos: '28, 35-36'
   },
   {
-    id: 'python-functional-programming',
-    title: 'Functional Programming',
-    description: 'Lambda functions, map, reduce, filter, and functional programming concepts',
+    id: 'python-problem-solving',
+    title: 'Problem Solving & Practice',
+    description: 'Threading, multiprocessing, and concurrency basics',
     category: 'Section 1: Python Fundamentals',
-    videos: '29-31'
-  },
-  {
-    id: 'python-modules-packages',
-    title: 'Modules and Packages',
-    description: 'Creating modules, managing packages with pip/pipenv, virtual environments',
-    category: 'Section 1: Python Fundamentals',
-    videos: '17-18'
-  },
-  {
-    id: 'python-standard-library',
-    title: 'Python Standard Library',
-    description: 'Working with paths, files, directories, CSV/JSON, date/time, random values',
-    category: 'Section 1: Python Fundamentals',
-    videos: '19-23'
+    videos: '34'
   },
 
   // Section 2: Data Science Libraries
