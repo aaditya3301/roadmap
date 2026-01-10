@@ -166,19 +166,19 @@ export default function RoadmapSection() {
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 bg-white dark:bg-[#1a1a1a]">
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 bg-white">
       {/* Login Popup Modal */}
       {showLoginPopup && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-[#1a1a1a] border-4 border-black dark:border-[#e8e8e8] max-w-md w-full">
+          <div className="bg-white border-4 border-black max-w-md w-full">
             <div className="p-8">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b-2 border-black dark:border-[#e8e8e8]">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b-2 border-black">
                 <h3 className="text-xl font-black uppercase">
                   Sign In Required
                 </h3>
                 <button
                   onClick={() => setShowLoginPopup(false)}
-                  className="p-2 hover:bg-black hover:text-white dark:hover:bg-[#e8e8e8] dark:hover:text-black transition-colors border-2 border-black dark:border-[#e8e8e8]"
+                  className="p-2 hover:bg-black hover:text-white transition-colors border-2 border-black"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -193,7 +193,7 @@ export default function RoadmapSection() {
               <div className="space-y-3">
                 <button
                   onClick={handleSignIn}
-                  className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] transition-colors font-bold uppercase"
+                  className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-black text-white hover:bg-white hover:text-black border-2 border-black transition-colors font-bold uppercase"
                 >
                   <LogIn className="w-5 h-5" />
                   <span>Sign in with Google</span>
@@ -201,7 +201,7 @@ export default function RoadmapSection() {
                 
                 <button
                   onClick={() => setShowLoginPopup(false)}
-                  className="w-full px-6 py-4 border-2 border-black dark:border-[#e8e8e8] hover:bg-black hover:text-white dark:hover:bg-[#e8e8e8] dark:hover:text-black transition-colors font-bold uppercase"
+                  className="w-full px-6 py-4 border-2 border-black hover:bg-black hover:text-white transition-colors font-bold uppercase"
                 >
                   Continue browsing
                 </button>
@@ -212,18 +212,18 @@ export default function RoadmapSection() {
       )}
 
       {user && (
-        <div className="mb-8 p-8 bg-white border-4 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a]">
+        <div className="mb-8 p-8 bg-white border-4 border-black">
           <h2 className="text-2xl font-black uppercase mb-4">
             Your Progress
           </h2>
           <div className="flex items-center gap-4">
-            <div className="flex-1 bg-[#C4C4C4] dark:bg-black border-2 border-black dark:border-[#e8e8e8] h-8">
+            <div className="flex-1 bg-[#C4C4C4] border-2 border-black h-8">
               <div 
-                className="bg-black dark:bg-[#e8e8e8] h-full transition-all duration-500"
+                className="bg-black h-full transition-all duration-500"
                 style={{ width: `${stats.percentage}%` }}
               ></div>
             </div>
-            <span className="text-lg font-black px-4 py-2 border-2 border-black dark:border-[#e8e8e8]">
+            <span className="text-lg font-black px-4 py-2 border-2 border-black">
               {stats.completed}/{stats.total}
             </span>
           </div>
@@ -235,7 +235,7 @@ export default function RoadmapSection() {
           // Handle "Coming Soon" section
           if (category === 'Coming Soon') {
             return (
-              <div key={category} className="bg-white border-4 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a] p-12 text-center">
+              <div key={category} className="bg-white border-4 border-black p-12 text-center">
                 <h3 className="text-2xl font-black uppercase mb-4">
                   {category}
                 </h3>
@@ -253,8 +253,8 @@ export default function RoadmapSection() {
           // Handle Section 3 (Git) with no subtopics - collapsible with video link
           if (category === 'Section 3: Version Control (Git)') {
             return (
-              <div key={category} className="bg-white border-4 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a] mb-6">
-                <div className="px-6 py-5 border-b-4 border-black dark:border-[#e8e8e8]">
+              <div key={category} className="bg-white border-4 border-black mb-6">
+                <div className="px-6 py-5 border-b-4 border-black">
                   <button
                     onClick={() => toggleSection(category)}
                     className="w-full group"
@@ -277,7 +277,7 @@ export default function RoadmapSection() {
                           href={categoryLinks[category]}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] text-sm font-bold uppercase transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white hover:bg-white hover:text-black border-2 border-black text-sm font-bold uppercase transition-colors"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <Youtube className="w-4 h-4" />
@@ -304,8 +304,8 @@ export default function RoadmapSection() {
           }
           
           return (
-            <div key={category} className="bg-white border-4 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a] mb-6">
-              <div className="px-6 py-5 border-b-4 border-black dark:border-[#e8e8e8]">
+            <div key={category} className="bg-white border-4 border-black mb-6">
+              <div className="px-6 py-5 border-b-4 border-black">
                 <button
                   onClick={() => toggleSection(category)}
                   className="w-full group"
@@ -325,7 +325,7 @@ export default function RoadmapSection() {
                     </div>
                     {user && (
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-black px-3 py-1 border-2 border-black dark:border-[#e8e8e8]">
+                        <span className="text-sm font-black px-3 py-1 border-2 border-black">
                           {categoryCompleted}/{categoryTopics.length}
                         </span>
                       </div>
@@ -338,7 +338,7 @@ export default function RoadmapSection() {
                     href={categoryLinks[category]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] text-sm font-bold uppercase transition-colors"
+                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 bg-black text-white hover:bg-white hover:text-black border-2 border-black text-sm font-bold uppercase transition-colors"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <Youtube className="w-4 h-4" />
@@ -353,7 +353,7 @@ export default function RoadmapSection() {
                     {categoryTopics.map(topic => (
                       <div 
                         key={topic.id}
-                        className="group flex items-start gap-4 p-5 bg-[#E2E2E2] border-2 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a] hover:bg-black hover:text-white dark:hover:bg-[#e8e8e8] dark:hover:text-black transition-colors"
+                        className="group flex items-start gap-4 p-5 bg-[#E2E2E2] border-2 border-black hover:bg-black hover:text-white transition-colors"
                       >
                         <button
                           onClick={() => toggleProgress(topic.id)}
@@ -385,7 +385,7 @@ export default function RoadmapSection() {
                                 href={topic.playlistLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 px-2.5 py-1 bg-black text-white dark:bg-[#e8e8e8] dark:text-black group-hover:bg-white group-hover:text-black dark:group-hover:bg-black dark:group-hover:text-[#e8e8e8] border-2 border-current text-xs font-bold uppercase whitespace-nowrap transition-colors"
+                                className="flex items-center gap-1.5 px-2.5 py-1 bg-black text-white group-hover:bg-white group-hover:text-black border-2 border-current text-xs font-bold uppercase whitespace-nowrap transition-colors"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <Youtube className="w-3 h-3 flex-shrink-0" />

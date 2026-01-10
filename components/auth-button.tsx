@@ -83,7 +83,7 @@ export default function AuthButton() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 px-4 py-2 border-2 border-black dark:border-[#e8e8e8]">
+      <div className="flex items-center gap-2 px-4 py-2 border-2 border-black">
         <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
         <span className="text-sm font-bold uppercase">Loading...</span>
       </div>
@@ -93,7 +93,7 @@ export default function AuthButton() {
   if (user) {
     return (
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 px-4 py-2 bg-[#C4C4C4] border-2 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a]">
+        <div className="flex items-center gap-2 px-4 py-2 bg-[#C4C4C4] border-2 border-black">
           <UserIcon className="w-4 h-4 flex-shrink-0" />
           <span className="text-sm font-bold truncate max-w-[120px] sm:max-w-none">
             {user.user_metadata?.full_name || user.email}
@@ -102,7 +102,7 @@ export default function AuthButton() {
         <button
           onClick={handleSignOut}
           disabled={authLoading}
-          className="flex items-center gap-2 px-4 py-2 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
+          className="flex items-center gap-2 px-4 py-2 bg-black text-white hover:bg-white hover:text-black border-2 border-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
         >
           {authLoading ? (
             <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
@@ -119,7 +119,7 @@ export default function AuthButton() {
     <button
       onClick={handleSignIn}
       disabled={authLoading}
-      className="flex items-center gap-2 px-6 py-3 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
+      className="flex items-center gap-2 px-6 py-3 bg-black text-white hover:bg-white hover:text-black border-2 border-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
     >
       {authLoading ? (
         <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
