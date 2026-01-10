@@ -83,33 +83,33 @@ export default function AuthButton() {
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
-        <div className="w-4 h-4 border-2 border-gray-300 border-t-blue-600 rounded-full animate-spin"></div>
-        <span className="text-sm text-gray-600 dark:text-gray-300">Loading...</span>
+      <div className="flex items-center gap-2 px-4 py-2 border-2 border-black dark:border-[#e8e8e8]">
+        <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
+        <span className="text-sm font-bold uppercase">Loading...</span>
       </div>
     )
   }
 
   if (user) {
     return (
-      <div className="flex items-center gap-2 sm:gap-3">
-        <div className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl border border-green-200/50 dark:border-green-700/50 shadow-sm">
-          <UserIcon className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0" />
-          <span className="text-xs sm:text-sm font-medium text-green-700 dark:text-green-300 truncate max-w-[120px] sm:max-w-none">
+      <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 px-4 py-2 bg-[#C4C4C4] border-2 border-black dark:border-[#e8e8e8] dark:bg-[#1a1a1a]">
+          <UserIcon className="w-4 h-4 flex-shrink-0" />
+          <span className="text-sm font-bold truncate max-w-[120px] sm:max-w-none">
             {user.user_metadata?.full_name || user.email}
           </span>
         </div>
         <button
           onClick={handleSignOut}
           disabled={authLoading}
-          className="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-red-50 to-pink-50 hover:from-red-100 hover:to-pink-100 dark:from-red-900/20 dark:to-pink-900/20 dark:hover:from-red-900/30 dark:hover:to-pink-900/30 text-red-600 dark:text-red-400 rounded-xl border border-red-200/50 dark:border-red-700/50 shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-md"
+          className="flex items-center gap-2 px-4 py-2 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
         >
           {authLoading ? (
-            <div className="w-4 h-4 border-2 border-red-400 border-t-red-600 rounded-full animate-spin"></div>
+            <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
           ) : (
             <LogOut className="w-4 h-4 flex-shrink-0" />
           )}
-          <span className="text-xs sm:text-sm font-medium hidden sm:inline">Sign Out</span>
+          <span className="text-sm hidden sm:inline">Sign Out</span>
         </button>
       </div>
     )
@@ -119,14 +119,14 @@ export default function AuthButton() {
     <button
       onClick={handleSignIn}
       disabled={authLoading}
-      className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105"
+      className="flex items-center gap-2 px-6 py-3 bg-black text-white dark:bg-[#e8e8e8] dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-[#e8e8e8] border-2 border-black dark:border-[#e8e8e8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-bold uppercase"
     >
       {authLoading ? (
-        <div className="w-4 h-4 border-2 border-white/70 border-t-white rounded-full animate-spin"></div>
+        <div className="w-4 h-4 border-2 border-current border-t-transparent animate-spin"></div>
       ) : (
         <LogIn className="w-4 h-4 flex-shrink-0" />
       )}
-      <span className="text-xs sm:text-sm font-medium">
+      <span className="text-sm">
         {authLoading ? 'Signing in...' : 'Sign in'}
       </span>
     </button>
